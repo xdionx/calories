@@ -15,10 +15,25 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script src="env.js"></script>
-  <script src="js/env-boot.js"></script>
+  <script src="core/env-boot.js"></script>
   <script>try{var t=localStorage.getItem("ct.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="core/base.css">
+  <link rel="stylesheet" href="features/today/today.css">
+  <link rel="stylesheet" href="features/add-food/add-food.css">
+  <link rel="stylesheet" href="features/scanner/scanner.css">
+  <link rel="stylesheet" href="features/restaurants/restaurants.css">
+  <link rel="stylesheet" href="features/trends/trends.css">
+  <link rel="stylesheet" href="features/settings/settings.css">
+  <link rel="stylesheet" href="features/accounts-sync/accounts-sync.css">
+  <link rel="stylesheet" href="features/garmin/garmin.css">
+  <link rel="stylesheet" href="features/recipes/recipes.css">
+  <link rel="stylesheet" href="features/goals/goals.css">
+  <link rel="stylesheet" href="features/label-photo/label-photo.css">
+  <link rel="stylesheet" href="features/swaps/swaps.css">
+  <link rel="stylesheet" href="features/groceries/groceries.css">
+  <link rel="stylesheet" href="features/watch/watch.css">
+  <link rel="stylesheet" href="features/saved-meals/saved-meals.css">
+  <link rel="stylesheet" href="features/theme/theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -702,6 +717,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="core/app.js"></script>
 </body>
 </html>

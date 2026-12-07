@@ -1,0 +1,6 @@
+/* Restaurants */
+.restaurant-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.rest-tile { text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: var(--radius); padding: 14px; cursor: pointer; border-left: 6px solid var(--c, var(--accent)); font: inherit; }
+.rest-tile b { display: block; }
+.rest-tile span { font-size: 0.78rem; color: var(--muted); }
+.menu-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
