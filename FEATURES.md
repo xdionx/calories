@@ -23,6 +23,7 @@ features/
   settings/        settings categories + design/
   theme/           selectable looks (CSS loaded last)
 supabase/        schema.sql and the garmin edge function (deploy paths, so not under features/)
+tools/           check-shell.mjs (verifies the service worker precache list)
 vendor/          third-party libraries (zxing, supabase, tesseract)
 ```
 
@@ -30,7 +31,7 @@ vendor/          third-party libraries (zxing, supabase, tesseract)
 
 1. **Every new feature gets its own folder** under `features/<name>/` with its JS, its CSS (`<name>.css`), any mockups (`design/`), and a short `README.md`: what it does, key files, data model, gotchas.
 2. Don't add new files to the repo root or to `core/` unless they are truly shared by every feature. Shared helpers go in `core/`.
-3. When adding a file: link its CSS in `index.html`, add it to the `SHELL` list in `sw.js`, and bump the cache version there.
+3. When adding a file: link its CSS in `index.html`, add it to the `SHELL` list in `sw.js`, and bump the cache version there. Run `node tools/check-shell.mjs` to confirm nothing is missing.
 4. Import with relative paths (`../../core/store.js`). Features may import `core/` and, sparingly, other features; keep dependencies visible in the README.
 5. Update this map and the feature README in the same PR. Big logic should go in the feature folder, not into `core/app.js`.
 6. PRs target `staging`; always give the test link https://xdionx.github.io/calories/test/.
