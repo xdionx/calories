@@ -4,7 +4,7 @@
 // same domain, so it keeps a separately named cache and each copy only clears
 // out its own old caches.
 const TEST = self.registration.scope.includes('/test/');
-const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v53';
+const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v54';
 const mine = (k) => TEST ? k.startsWith('fuel-log-test-') : !k.startsWith('fuel-log-test-');
 const SHELL = [
   './', 'index.html', 'env.js', 'core/env-boot.js', 'core/base.css', 'features/today/today.css', 'features/add-food/add-food.css', 'features/scanner/scanner.css', 'features/restaurants/restaurants.css', 'features/trends/trends.css', 'features/settings/settings.css', 'features/accounts-sync/accounts-sync.css', 'features/garmin/garmin.css', 'features/recipes/recipes.css', 'features/goals/goals.css', 'features/label-photo/label-photo.css', 'features/swaps/swaps.css', 'features/groceries/groceries.css', 'features/watch/watch.css', 'features/saved-meals/saved-meals.css', 'features/theme/theme.css', 'features/theme/theme.js', 'features/goals/meal-targets.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'favicon.ico',
@@ -13,6 +13,12 @@ const SHELL = [
   'features/add-food/providers/index.js', 'features/add-food/providers/openfoodfacts.js', 'features/add-food/providers/usda.js',
   'features/restaurants/index.js', 'features/restaurants/chickfila.js', 'features/restaurants/fastfood.js', 'features/restaurants/provider.js', 'features/restaurants/sample-menus.js',
   'features/restaurants/dominos.js', 'features/restaurants/jimmyjohns.js', 'features/restaurants/jurassictacos.js', 'features/restaurants/littlecaesars.js', 'features/restaurants/mobettahs.js', 'features/restaurants/raisingcanes.js', 'features/restaurants/zupas.js',
+  'core/ui.js', 'features/accounts-sync/account-ui.js', 'features/add-food/add-food.js',
+  'features/add-food/custom-food.js', 'features/add-food/food-dialog.js', 'features/add-food/food-row.js',
+  'features/garmin/garmin-ui.js', 'features/goals/goals-ui.js', 'features/goals/weight.js',
+  'features/label-photo/label-ui.js', 'features/restaurants/restaurants-ui.js', 'features/scanner/scanner-ui.js',
+  'features/settings/settings.js', 'features/swaps/swaps-ui.js', 'features/today/date-dialog.js',
+  'features/today/today.js', 'features/trends/trends-ui.js', 'features/watch/watch-ui.js',
   'vendor/zxing.min.js', 'vendor/supabase.js',
 ];
 
