@@ -1,0 +1,20 @@
+/* Narrow phones: one field per row in the profile. */
+@media (max-width: 420px) { #profile-form .grid2 { grid-template-columns: 1fr; } }
+
+/* Settings categories */
+.settings-home { padding: 4px 0; display: flex; flex-direction: column; }
+.cat-row {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  padding: 14px 16px; background: none; border: 0; border-top: 1px solid var(--line);
+  color: var(--text); font: inherit; cursor: pointer;
+}
+.cat-row:first-child { border-top: 0; }
+.cat-row:hover { background: color-mix(in srgb, var(--line) 50%, transparent); }
+.cat-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-content: center; background: var(--accent-soft); font-size: 1.15rem; }
+.cat-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cat-text .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-go { flex: none; color: var(--muted); font-size: 1.5rem; line-height: 1; }
+.settings-back { text-decoration: none; font-weight: 600; padding: 6px 0 0; }
+.settings-section { display: flex; flex-direction: column; gap: 14px; }
+.section-title { font-size: 1.4rem; margin: 0 2px; }
+.build-line { text-align: center; margin: -4px 0 0; font-variant-numeric: tabular-nums; }

@@ -38,8 +38,8 @@ The camera only works on `https://` (or `localhost`), so to use it on a phone, h
 - New work goes to `staging` first (pull requests target `staging`). Merging one updates the test site within a minute or two.
 - To go live, open a pull request from `staging` into `main` (https://github.com/xdionx/calories/compare/main...staging) and merge it.
 - `.github/workflows/pages.yml` publishes both sites together whenever either branch changes. GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.
-- The test site shows an orange "Test version" banner, installs to the home screen as "Fuel TEST", and keeps its own browser storage (`js/env-boot.js` prefixes every key with `test:`), so it never touches the live log on the same phone.
-- It uses its own Supabase project (`TEST_URL` / `TEST_KEY` in `js/config.js`). Until those are filled in it runs device-only, with no sign-in or Garmin.
+- The test site shows an orange "Test version" banner, installs to the home screen as "Fuel TEST", and keeps its own browser storage (`core/env-boot.js` prefixes every key with `test:`), so it never touches the live log on the same phone.
+- It uses its own Supabase project (`TEST_URL` / `TEST_KEY` in `core/config.js`). Until those are filled in it runs device-only, with no sign-in or Garmin.
 
 ## Accounts and sync
 
@@ -51,7 +51,7 @@ Until it's configured, the app runs device-only and Settings says accounts aren'
 2. In the project, open **SQL Editor → New query**, paste the contents of [`supabase/schema.sql`](supabase/schema.sql), and click **Run**.
 3. Open **Authentication → URL Configuration**. Set **Site URL** to `https://xdionx.github.io/calories/` and add the same URL under **Redirect URLs**. This is where the confirmation and password-reset emails send people.
 4. Open **Project Settings → API Keys** and copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key).
-5. Put them in [`js/config.js`](js/config.js) and push to `main`.
+5. Put them in [`core/config.js`](core/config.js) and push to `main`.
 
 Both values are designed to be public: the database rules only let a signed-in user read and write their own rows. Never put the `service_role` / secret key in the app.
 
@@ -93,7 +93,7 @@ Tap **Add burned** / **Edit** on the Today card and type active and resting calo
 
 Settings → **Your profile** takes your birthday, sex, height, units (lb/ft-in or kg/cm) and goal (lose, maintain or gain, with a weekly rate). Log your weight on the Today screen; if Garmin has a weigh-in for a day (from an Index scale or one entered in Garmin Connect), it's pulled in and replaces a typed one for that day. Trends shows the last 30 days of weight.
 
-The recommendation (`js/targets.js`):
+The recommendation (`features/goals/targets.js`):
 
 - **Daily burn**: your average calories burned (resting + active) over the last 14 full days when at least 3 days have data, which with Garmin reflects how active you really are. Without that, Mifflin-St Jeor BMR × an activity factor.
 - **Calories**: burn minus the deficit for your weekly rate (7,700 kcal ≈ 1 kg), or plus a surplus to gain. Never below your resting burn, never more than a 25% cut, never under 1,200 (women) / 1,500 (men).
@@ -110,7 +110,7 @@ Garmin weigh-ins need the latest `supabase/functions/garmin/index.ts` deployed (
 | [Open Food Facts](https://world.openfoodfacts.org) | Barcodes, packaged foods | None |
 | [USDA FoodData Central](https://fdc.nal.usda.gov) | Search, whole foods, vitamins & minerals, barcode fallback | Works with the shared `DEMO_KEY`; add your own free key in Settings for higher limits |
 
-All nutrient values are normalised to the keys in `js/nutrients.js` (calories, protein, carbs, fat, fiber, sugars, saturated/trans fat, cholesterol, sodium, vitamins A, C, D, E, K, B1, B2, B3, B6, folate, B12, calcium, iron, magnesium, phosphorus, potassium, zinc, copper, selenium).
+All nutrient values are normalised to the keys in `core/nutrients.js` (calories, protein, carbs, fat, fiber, sugars, saturated/trans fat, cholesterol, sodium, vitamins A, C, D, E, K, B1, B2, B3, B6, folate, B12, calcium, iron, magnesium, phosphorus, potassium, zinc, copper, selenium).
 
 ## Plugging in a restaurant
 
@@ -125,7 +125,7 @@ Restaurant data lives in `js/providers/restaurants/`.
 A provider is any object with `id`, `name`, an optional `color` and `note`, and an async `search(query)` that returns foods. The quickest way to add a real source is a JSON menu:
 
 ```js
-// js/providers/restaurants/index.js
+// features/restaurants/index.js
 import { createJsonProvider } from './provider.js';
 
 const burgerKing = createJsonProvider({
@@ -149,22 +149,16 @@ where the JSON looks like:
 }
 ```
 
-Nutrients are per one menu item, using the keys from `js/nutrients.js`. If an API returns a different shape, pass `mapResponse: (json) => items` or write the `search` function yourself (for example to call a live API per query). Remove a sample provider from `sample-menus.js` once a real one replaces it.
+Nutrients are per one menu item, using the keys from `core/nutrients.js`. If an API returns a different shape, pass `mapResponse: (json) => items` or write the `search` function yourself (for example to call a live API per query). Remove a sample provider from `sample-menus.js` once a real one replaces it.
 
 ## Files
 
+See [`FEATURES.md`](FEATURES.md) for the map of folders (one per feature, each with its own README) and the rules for adding new features.
+
 ```
-index.html                 UI shell
-styles.css                 Styles (light and dark)
-sw.js, manifest.webmanifest  Offline support and install metadata
-js/app.js                  UI logic
-js/store.js                Local storage: log, goals, recent and custom foods, change tracking
-js/sync.js                 Accounts and sync (Supabase)
-js/config.js               Supabase project URL and publishable key
-supabase/schema.sql        Database table and access rules for sync
-js/nutrients.js            Nutrient list and Daily Values
-js/scanner.js              Camera barcode scanning
-js/providers/              Open Food Facts, USDA, and restaurant providers
-vendor/zxing.min.js        ZXing barcode reader (Apache-2.0)
-vendor/supabase.js         Supabase JS client 2.118.0 (MIT)
+index.html, sw.js, manifest.webmanifest  UI shell, offline support, install metadata (root)
+core/        app shell, store, nutrients, config
+features/    one folder per feature
+supabase/    schema.sql and the garmin edge function
+vendor/      zxing (Apache-2.0), supabase 2.118.0 (MIT), tesseract
 ```

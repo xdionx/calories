@@ -1,0 +1,137 @@
+:root {
+  --bg: #f4f6f5;
+  --card: #ffffff;
+  --text: #15201d;
+  --muted: #5f6f6a;
+  --line: #e1e7e4;
+  --accent: #0f766e;
+  --accent-soft: #d5efe9;
+  --protein: #2563eb;
+  --carbs: #d97706;
+  --fat: #c026d3;
+  --caffeine: #8b5a2b;
+  --over: #dc2626;
+  --warn: #d97706;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 14px;
+  --tabbar-h: 64px;
+  --on-accent: #fff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1412;
+    --card: #16201d;
+    --text: #e7efec;
+    --muted: #93a39e;
+    --line: #26332f;
+    --accent: #2dd4bf;
+    --accent-soft: #123a35;
+    --protein: #60a5fa;
+    --carbs: #fbbf24;
+    --fat: #e879f9;
+    --caffeine: #d4a373;
+    --over: #f87171;
+    --warn: #fbbf24;
+    --on-accent: #04201c;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+/* The app is a fixed-height column: header, a scrolling main, then the tab bar.
+   Nothing relies on position: fixed, which iOS can misplace after a bounce or
+   zoom (the tab bar floated mid-screen on an iPad). */
+body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+main { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: none; }
+/* No pinch or double-tap zoom: it fights with scrolling on phones. */
+html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font: 16px/1.45 var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+h2 { font-size: 1.05rem; margin: 0; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+[hidden] { display: none !important; }
+
+/* Forms */
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form p { margin: 0; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 > * { min-width: 0; }
+/* Tab bar */
+.tabbar {
+  flex: none; z-index: 10;
+  display: flex; justify-content: space-around;
+  background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button { flex: 1; max-width: 160px; height: var(--tabbar-h); border: 0; background: none; color: var(--muted); font: 600 0.72rem/1.1 var(--font); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+.tabbar .ti { font-size: 1.3rem; line-height: 1; }
+.tabbar button.active { color: var(--accent); }
+
+/* Bottom sheet dialog */
+dialog.sheet {
+  width: 100%; max-width: 560px; max-height: 92vh; margin: auto auto 0; padding: 0;
+  border: 0; border-radius: 20px 20px 0 0; background: var(--card); color: var(--text);
+}
+@media (min-width: 600px) { dialog.sheet { margin: auto; border-radius: 20px; } }
+dialog.sheet::backdrop { background: rgb(0 0 0 / .45); }
+dialog.sheet form { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sheet-head h2 { font-size: 1.15rem; }
+.sheet-head .icon-btn { font-size: 1.1rem; flex: none; }
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 0.85rem; color: var(--muted); }
+.qty-row { display: flex; gap: 10px; }
+.qty-row label:first-child { width: 110px; flex: none; }
+.fd-kcal { font-size: 0.95rem; color: var(--muted); }
+.fd-kcal b { font-size: 2rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.fd-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fd-macro { background: var(--bg); border-radius: 10px; padding: 8px 10px; border-top: 3px solid var(--c); }
+.fd-macro b { display: block; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.fd-macro span { font-size: 0.75rem; color: var(--muted); }
+.fd-more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.9rem; padding: 4px 0; }
+.fd-more table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 6px; }
+.fd-more td { padding: 5px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.fd-more td:nth-child(2), .fd-more td:nth-child(3) { text-align: right; }
+.fd-more td:nth-child(3) { color: var(--muted); width: 56px; }
+.fd-more tr.group td { font-weight: 600; color: var(--muted); padding-top: 12px; border-top: 0; }
+.sheet-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 99px; font-size: 0.9rem;
+  transition: opacity .2s, transform .2s; z-index: 20; max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 380px) {
+  .ring-wrap { width: 112px; height: 112px; }
+  .ring-num { font-size: 1.4rem; }
+  .seg button { font-size: 0.8rem; }
+}
+
+/* Test site banner (js/env-boot.js adds it only on /calories/test/). */
+.env-banner {
+  flex: none; z-index: 6;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 8px;
+  padding: calc(env(safe-area-inset-top) + 6px) 16px 6px;
+  background: #b45309; color: #fff;
+  font-size: 0.82rem; line-height: 1.3; text-align: center;
+}
+.env-banner strong { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
+.env-banner { align-items: center; flex-wrap: nowrap; gap: 4px 12px; }
+.env-build {
+  flex: none; padding: 3px 12px; border-radius: 999px; background: #fff; color: #b45309;
+  font-size: 1.15rem; font-weight: 800; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+}
+.env-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+html.env-test .topbar { padding-top: 8px; }
