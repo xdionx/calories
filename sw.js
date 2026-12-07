@@ -4,15 +4,15 @@
 // same domain, so it keeps a separately named cache and each copy only clears
 // out its own old caches.
 const TEST = self.registration.scope.includes('/test/');
-const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v51';
+const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v52';
 const mine = (k) => TEST ? k.startsWith('fuel-log-test-') : !k.startsWith('fuel-log-test-');
 const SHELL = [
-  './', 'index.html', 'env.js', 'js/env-boot.js', 'styles.css', 'themes.css', 'js/theme.js', 'js/meal-targets.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'favicon.ico',
-  'js/app.js', 'js/store.js', 'js/sync.js', 'js/garmin.js', 'js/targets.js', 'js/trends.js', 'js/config.js', 'js/nutrients.js', 'js/scanner.js',
-  'js/recipes.js', 'js/recipe-ui.js', 'js/label.js', 'js/ocr.js', 'js/swaps.js', 'js/swaps-menu.js', 'js/watch.js', 'js/recipe-share.js', 'js/groceries.js', 'js/household.js', 'js/grocery-ui.js', 'js/meals-ui.js',
-  'js/providers/index.js', 'js/providers/openfoodfacts.js', 'js/providers/usda.js',
-  'js/providers/restaurants/index.js', 'js/providers/restaurants/provider.js', 'js/providers/restaurants/sample-menus.js',
-  'js/providers/restaurants/dominos.js', 'js/providers/restaurants/jimmyjohns.js', 'js/providers/restaurants/jurassictacos.js', 'js/providers/restaurants/littlecaesars.js', 'js/providers/restaurants/mobettahs.js', 'js/providers/restaurants/raisingcanes.js', 'js/providers/restaurants/zupas.js',
+  './', 'index.html', 'env.js', 'core/env-boot.js', 'core/base.css', 'features/today/today.css', 'features/add-food/add-food.css', 'features/scanner/scanner.css', 'features/restaurants/restaurants.css', 'features/trends/trends.css', 'features/settings/settings.css', 'features/accounts-sync/accounts-sync.css', 'features/garmin/garmin.css', 'features/recipes/recipes.css', 'features/goals/goals.css', 'features/label-photo/label-photo.css', 'features/swaps/swaps.css', 'features/groceries/groceries.css', 'features/watch/watch.css', 'features/saved-meals/saved-meals.css', 'features/theme/theme.css', 'features/theme/theme.js', 'features/goals/meal-targets.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'favicon.ico',
+  'core/app.js', 'core/store.js', 'features/accounts-sync/sync.js', 'features/garmin/garmin.js', 'features/goals/targets.js', 'features/trends/trends.js', 'core/config.js', 'core/nutrients.js', 'features/scanner/scanner.js',
+  'features/recipes/recipes.js', 'features/recipes/recipe-ui.js', 'features/label-photo/label.js', 'features/label-photo/ocr.js', 'features/swaps/swaps.js', 'features/swaps/swaps-menu.js', 'features/watch/watch.js', 'features/recipes/recipe-share.js', 'features/groceries/groceries.js', 'features/groceries/household.js', 'features/groceries/grocery-ui.js', 'features/saved-meals/meals-ui.js',
+  'features/add-food/providers/index.js', 'features/add-food/providers/openfoodfacts.js', 'features/add-food/providers/usda.js',
+  'features/restaurants/index.js', 'features/restaurants/provider.js', 'features/restaurants/sample-menus.js',
+  'features/restaurants/dominos.js', 'features/restaurants/jimmyjohns.js', 'features/restaurants/jurassictacos.js', 'features/restaurants/littlecaesars.js', 'features/restaurants/mobettahs.js', 'features/restaurants/raisingcanes.js', 'features/restaurants/zupas.js',
   'vendor/zxing.min.js', 'vendor/supabase.js',
 ];
 

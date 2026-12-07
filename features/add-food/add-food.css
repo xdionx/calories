@@ -1,0 +1,63 @@
+/* Segmented control */
+.seg { display: flex; background: var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: none; color: var(--muted); font: 600 0.88rem/1 var(--font); padding: 10px 4px; border-radius: 9px; cursor: pointer; }
+.seg button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.small-seg button { font-size: 0.8rem; padding: 8px 4px; }
+
+/* Add food */
+.meal-pick { display: flex; flex-direction: column; gap: 6px; }
+.meal-tabs button.active { background: var(--accent); color: var(--on-accent); }
+.tab { display: flex; flex-direction: column; gap: 10px; }
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; min-width: 0; }
+input, select {
+  font: inherit; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+  min-height: 44px; min-width: 0;
+  font-size: 16px; /* under 16px, iPhone zooms in when a field is tapped */
+}
+/* iPhone date fields have a wide built-in minimum; let them fit the column. */
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.btn {
+  font: 600 0.92rem/1 var(--font); border: 1px solid var(--line); background: var(--card); color: var(--text);
+  border-radius: 10px; padding: 0 16px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.ghost { border-color: transparent; background: none; padding: 0 6px; color: var(--accent); }
+.btn.danger { color: var(--over); }
+.btn.small { min-height: 34px; font-size: 0.82rem; padding: 0 12px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.grow { flex: 1; }
+
+.status { font-size: 0.88rem; color: var(--muted); min-height: 0; }
+.status.error { color: var(--over); }
+.status:empty { display: none; }
+
+.food-list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.food-list:empty { display: none; }
+.food-list li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); cursor: pointer; }
+.food-list li:first-child { border-top: 0; }
+.food-list li:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.food-list .info { flex: 1; min-width: 0; }
+.food-list .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.food-list .sub { font-size: 0.8rem; color: var(--muted); }
+.food-list .kcal { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.food-list .kcal small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+.tag { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; vertical-align: 1px; }
+.list-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 10px 14px 6px; background: var(--bg); cursor: default !important; }
+.food-list li.list-label:hover { background: var(--bg); }
+
+/* Food photos */
+.thumb { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb.none { background: var(--accent-soft); border-color: transparent; }
+.thumb.none::after { content: attr(data-letter); font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+.thumb.sm { width: 36px; height: 36px; border-radius: 8px; }
+.thumb.sm.none::after { font-size: 0.9rem; }
+.thumb.lg { width: 72px; height: 72px; border-radius: 14px; }
+.thumb.lg.none::after { font-size: 1.6rem; }
+.fd-thumb:empty { display: none; }
+.sheet-head .grow { flex: 1; min-width: 0; }
