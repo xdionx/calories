@@ -24,6 +24,8 @@ import { arbys } from './arbys.js';
 import { sonic } from './sonic.js';
 import { dairyQueen } from './dairyqueen.js';
 import { subway } from './subway.js';
+import { kfc } from './kfc.js';
+import { pandaexpress } from './pandaexpress.js';
 
 export const RESTAURANTS = [
   mobettahs,
@@ -39,6 +41,8 @@ export const RESTAURANTS = [
   sonic,
   dairyQueen,
   subway,
+  kfc,
+  pandaexpress,
   mcdonalds,
   wendys,
   tacobell,
