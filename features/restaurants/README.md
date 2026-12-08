@@ -2,7 +2,7 @@
 
 Per-restaurant menus with nutrition, browsed from Add food > Restaurants.
 
-- **Interface:** `provider.js` (`createStaticProvider`, `createJsonProvider`, `row`, `clean`, `menuItemToFood`). Registry: `index.js` (`RESTAURANTS`, `getRestaurant`). To add one: write `<name>.js`, import it in `index.js`, add it to `sw.js`'s SHELL list.
+- **Interface:** `provider.js` (`createStaticProvider`, `createJsonProvider`, `row`, `clean`, `menuItemToFood`). Registry: `index.js` (`RESTAURANTS`, `getRestaurant`). To add one: write `<name>.js`, import it in `index.js`, add it to `sw.js`'s SHELL list (`node tools/check-shell.mjs` checks).
 - **Menus:** `chickfila.js`, `dominos.js`, `jimmyjohns.js`, `littlecaesars.js`, `mobettahs.js` (official guides); `fastfood.js` (McDonald's/Wendy's/Taco Bell: third-party, USDA-based); `raisingcanes.js` (FastFoodNutrition.org); `jurassictacos.js` (ESTIMATES, no published nutrition); `zupas.js` (official API read live, 1-week device cache, bundled fallback; CORS from github.io unverified); `sample-menus.js` (approximate placeholders).
-- **UI:** `renderRestaurants`/`openRestaurant`/`filterRestaurant` in `core/app.js`; `restaurants.css`.
+- **UI:** `restaurants-ui.js` (`renderRestaurants`, `openRestaurant`, `filterRestaurant`, `bindRestaurants`); `restaurants.css`.
 - **Gotchas:** each file's header comment records its source and read date. Related: `features/swaps/swaps-menu.js` uses these menus for like-for-like swaps.
