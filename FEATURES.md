@@ -6,7 +6,7 @@ Fuel Log is a no-build static PWA. Code is organised **one folder per feature**.
 index.html, sw.js, manifest.webmanifest, env.js   root files (must stay at the root)
 core/            app shell + shared: app.js, store.js (data shapes), nutrients.js, config.js, env-boot.js, base.css
 features/
-  today/           daily log, day stepper (code still in core/app.js) + design/
+  today/           daily log, day stepper, calendar dialog + design/
   add-food/        search, recent, custom foods; providers/ (Open Food Facts, USDA)
   scanner/         barcode camera (ZXing fallback)
   label-photo/     nutrition label OCR (Tesseract)
@@ -33,5 +33,5 @@ vendor/          third-party libraries (zxing, supabase, tesseract)
 2. Don't add new files to the repo root or to `core/` unless they are truly shared by every feature. Shared helpers go in `core/`.
 3. When adding a file: link its CSS in `index.html`, add it to the `SHELL` list in `sw.js`, and bump the cache version there. Run `node tools/check-shell.mjs` to confirm nothing is missing.
 4. Import with relative paths (`../../core/store.js`). Features may import `core/` and, sparingly, other features; keep dependencies visible in the README.
-5. Update this map and the feature README in the same PR. Big logic should go in the feature folder, not into `core/app.js`.
+5. Update this map and the feature README in the same PR. Feature logic goes in the feature folder, never into `core/app.js` (it only wires features together). A feature exports `render*` and one `bind*` function; `app.js` calls `bind*` at start. To call another feature's screen without importing it, use `hooks` in `core/ui.js`.
 6. PRs target `staging`; always give the test link https://xdionx.github.io/calories/test/.
