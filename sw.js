@@ -4,7 +4,7 @@
 // same domain, so it keeps a separately named cache and each copy only clears
 // out its own old caches.
 const TEST = self.registration.scope.includes('/test/');
-const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v54';
+const CACHE = (TEST ? 'fuel-log-test-' : 'fuel-log-') + 'v55';
 const mine = (k) => TEST ? k.startsWith('fuel-log-test-') : !k.startsWith('fuel-log-test-');
 const SHELL = [
   './', 'index.html', 'env.js', 'core/env-boot.js', 'core/base.css', 'features/today/today.css', 'features/add-food/add-food.css', 'features/scanner/scanner.css', 'features/restaurants/restaurants.css', 'features/trends/trends.css', 'features/settings/settings.css', 'features/accounts-sync/accounts-sync.css', 'features/garmin/garmin.css', 'features/recipes/recipes.css', 'features/goals/goals.css', 'features/label-photo/label-photo.css', 'features/swaps/swaps.css', 'features/groceries/groceries.css', 'features/watch/watch.css', 'features/saved-meals/saved-meals.css', 'features/theme/theme.css', 'features/theme/theme.js', 'features/goals/meal-targets.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'favicon.ico',
@@ -12,7 +12,7 @@ const SHELL = [
   'features/recipes/recipes.js', 'features/recipes/recipe-ui.js', 'features/label-photo/label.js', 'features/label-photo/ocr.js', 'features/swaps/swaps.js', 'features/swaps/swaps-menu.js', 'features/watch/watch.js', 'features/recipes/recipe-share.js', 'features/groceries/groceries.js', 'features/groceries/household.js', 'features/groceries/grocery-ui.js', 'features/saved-meals/meals-ui.js',
   'features/add-food/providers/index.js', 'features/add-food/providers/openfoodfacts.js', 'features/add-food/providers/usda.js',
   'features/restaurants/index.js', 'features/restaurants/chickfila.js', 'features/restaurants/fastfood.js', 'features/restaurants/provider.js', 'features/restaurants/sample-menus.js',
-  'features/restaurants/dominos.js', 'features/restaurants/jimmyjohns.js', 'features/restaurants/jurassictacos.js', 'features/restaurants/littlecaesars.js', 'features/restaurants/mobettahs.js', 'features/restaurants/raisingcanes.js', 'features/restaurants/zupas.js',
+  'features/restaurants/dominos.js', 'features/restaurants/jimmyjohns.js', 'features/restaurants/jurassictacos.js', 'features/restaurants/littlecaesars.js', 'features/restaurants/mobettahs.js', 'features/restaurants/raisingcanes.js', 'features/restaurants/zupas.js', 'features/restaurants/burgerking.js', 'features/restaurants/arbys.js', 'features/restaurants/sonic.js', 'features/restaurants/dairyqueen.js', 'features/restaurants/subway.js',
   'core/ui.js', 'features/accounts-sync/account-ui.js', 'features/add-food/add-food.js',
   'features/add-food/custom-food.js', 'features/add-food/food-dialog.js', 'features/add-food/food-row.js',
   'features/garmin/garmin-ui.js', 'features/goals/goals-ui.js', 'features/goals/weight.js',

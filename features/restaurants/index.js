@@ -19,6 +19,11 @@ import { chickfila } from './chickfila.js';
 import { jimmyjohns } from './jimmyjohns.js';
 import { raisingcanes } from './raisingcanes.js';
 import { zupas } from './zupas.js';
+import { burgerKing } from './burgerking.js';
+import { arbys } from './arbys.js';
+import { sonic } from './sonic.js';
+import { dairyQueen } from './dairyqueen.js';
+import { subway } from './subway.js';
 
 export const RESTAURANTS = [
   mobettahs,
@@ -29,6 +34,11 @@ export const RESTAURANTS = [
   jimmyjohns,
   raisingcanes,
   zupas,
+  burgerKing,
+  arbys,
+  sonic,
+  dairyQueen,
+  subway,
   mcdonalds,
   wendys,
   tacobell,
